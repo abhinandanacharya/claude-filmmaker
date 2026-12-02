@@ -19,6 +19,7 @@ export interface InitOptions {
   dir: string;
   genre?: string;
   title?: string;
+  idea?: string;
   minutes?: number;
   budget?: Preset;
   force?: boolean;
@@ -40,6 +41,7 @@ export function initProject(opts: InitOptions): { filmPath: string; genre: strin
   const updated: FilmConfig = {
     ...template,
     ...(opts.title !== undefined ? { title: opts.title } : {}),
+    ...(opts.idea !== undefined ? { idea: opts.idea } : {}),
     ...(opts.minutes !== undefined ? { target_minutes: opts.minutes } : {}),
     ...(opts.budget !== undefined ? { budget: opts.budget } : {}),
   };
@@ -50,13 +52,14 @@ export function initProject(opts: InitOptions): { filmPath: string; genre: strin
   return { filmPath: outPath, genre, film: validated };
 }
 
-const USAGE = `Usage: film init [dir] [--genre name] [--title "..."] [--minutes N] [--budget preset] [--force]
+const USAGE = `Usage: film init [dir] [--genre name] [--title "..."] [--idea "..."] [--minutes N] [--budget preset] [--force]
 
 Create a new film.yaml from a genre template.
 Genres: ${availableGenres().join(", ") || "sci-fi"}
 
 --genre name    Template to start from (default: sci-fi)
 --title "..."   Override the film title
+--idea "..."    Override the film idea/logline
 --minutes N     Override target_minutes (0 < N <= 60)
 --budget preset Override budget preset (${PRESETS.join("|")})
 --force         Overwrite an existing film.yaml`;
@@ -70,6 +73,7 @@ export function initCommand(argv: string[], out: (line: string) => void): number
       options: {
         genre: { type: "string" },
         title: { type: "string" },
+        idea: { type: "string" },
         minutes: { type: "string" },
         budget: { type: "string" },
         force: { type: "boolean" },
@@ -105,6 +109,7 @@ export function initCommand(argv: string[], out: (line: string) => void): number
       dir,
       ...(args.values.genre !== undefined ? { genre: args.values.genre } : {}),
       ...(args.values.title !== undefined ? { title: args.values.title } : {}),
+      ...(args.values.idea !== undefined ? { idea: args.values.idea } : {}),
       ...(minutes !== undefined ? { minutes } : {}),
       ...(budget !== undefined ? { budget: budget as Preset } : {}),
       force: args.values.force === true,
