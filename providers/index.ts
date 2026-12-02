@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { findRepoRoot } from "../local-tools/paths.js";
 import { validate } from "../local-tools/validate.js";
+import { createHttpImage } from "./image/http-image.js";
 import { createLocalCard } from "./image/local-card.js";
 import { createRunwayImage } from "./image/runway-image.js";
 import { RunwayClient, type RunwayClientOptions } from "./runway/client.js";
 import type { ImageProvider, VideoProvider } from "./types.js";
+import { createHttpVideo } from "./video/http-video.js";
 import { createLocalKenBurns } from "./video/local-kenburns.js";
 import { createRunwayVideo } from "./video/runway-video.js";
 
@@ -64,6 +66,11 @@ function runwayClient(o: Options, ctx: FactoryContext): RunwayClient {
 // To add a provider: write an adapter in providers/ and register it here, then add it to config/providers.yaml.
 const imageFactories: Record<string, (o: Options, ctx: FactoryContext) => ImageProvider> = {
   "local-card": () => createLocalCard(),
+  "http-image": (o, ctx) => {
+    const envName = str(o, "url_env", "COLAB_IMAGE_URL");
+    const url = ctx.env[envName] ?? str(o, "default_url", "http://127.0.0.1:8787/image");
+    return createHttpImage({ url });
+  },
   "runway-image": (o, ctx) =>
     createRunwayImage({
       client: runwayClient(o, ctx),
@@ -76,6 +83,11 @@ const imageFactories: Record<string, (o: Options, ctx: FactoryContext) => ImageP
 
 const videoFactories: Record<string, (o: Options, ctx: FactoryContext) => VideoProvider> = {
   "local-kenburns": () => createLocalKenBurns(),
+  "http-video": (o, ctx) => {
+    const envName = str(o, "url_env", "COLAB_VIDEO_URL");
+    const url = ctx.env[envName] ?? str(o, "default_url", "http://127.0.0.1:8787/video");
+    return createHttpVideo({ url });
+  },
   "runway-video": (o, ctx) =>
     createRunwayVideo({
       client: runwayClient(o, ctx),

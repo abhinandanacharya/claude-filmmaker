@@ -1,0 +1,19 @@
+# Provider registry for Google Colab / Jupyter notebook local GPU server.
+# Used via: film render --providers config/colab-providers.yaml
+image:
+  enabled: http-image
+  providers:
+    http-image:
+      url_env: COLAB_IMAGE_URL
+      default_url: "http://127.0.0.1:8787/image"
+
+video:
+  enabled: http-video
+  providers:
+    http-video:
+      url_env: COLAB_VIDEO_URL
+      default_url: "http://127.0.0.1:8787/video"
+
+audio:
+  enabled: null
+  providers: {}

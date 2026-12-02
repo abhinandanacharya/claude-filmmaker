@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { AnthropicClient, type ModelClient } from "./claude-client.js";
+import { LocalHttpClient } from "./local-llm-client.js";
 import {
   PRESETS,
   assertModelsConfigured,
@@ -124,14 +125,19 @@ export async function qcCommand(argv: string[], out: (line: string) => void, dep
     // Set up client.
     let client = deps.client;
     if (!client) {
-      const key = env.ANTHROPIC_API_KEY;
-      if (!key) {
-        out("ANTHROPIC_API_KEY is not set. Set it to run vision QC.");
-        return 1;
+      const localUrl = env.LOCAL_LLM_URL;
+      if (localUrl) {
+        client = new LocalHttpClient(localUrl);
+      } else {
+        const key = env.ANTHROPIC_API_KEY;
+        if (!key) {
+          out("Neither ANTHROPIC_API_KEY nor LOCAL_LLM_URL is set. Set one to run vision QC.");
+          return 1;
+        }
+        const models = loadModelsConfig(args.values["model-config"]);
+        assertModelsConfigured(models);
+        client = new AnthropicClient(key);
       }
-      const models = loadModelsConfig(args.values["model-config"]);
-      assertModelsConfigured(models);
-      client = new AnthropicClient(key);
     }
 
     const override = args.values.budget;

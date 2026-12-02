@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { AnthropicClient, type ModelClient } from "./claude-client.js";
+import { LocalHttpClient } from "./local-llm-client.js";
 import { PRESETS, assertModelsConfigured, loadBudgetsConfig, loadFilmConfig, loadModelsConfig, type Preset } from "./config.js";
 import { estimateCommand } from "./estimate-command.js";
 import { runPlan, slugify } from "./plan.js";
@@ -79,17 +80,24 @@ export async function planCommand(argv: string[], out: (line: string) => void, d
 
     let client = deps.client;
     if (!client) {
-      const key = (deps.env ?? process.env).ANTHROPIC_API_KEY;
-      if (!key) {
-        out(
-          "ANTHROPIC_API_KEY is not set, so film plan cannot call Claude.\n" +
-            "Set it in your environment (see .env.example). Manual mode for users without an API key arrives in Phase 6.\n" +
-            "You can still run: film plan --dry-run",
-        );
-        return 1;
+      const env = deps.env ?? process.env;
+      const localUrl = env.LOCAL_LLM_URL;
+      if (localUrl) {
+        client = new LocalHttpClient(localUrl);
+      } else {
+        const key = env.ANTHROPIC_API_KEY;
+        if (!key) {
+          out(
+            "Neither ANTHROPIC_API_KEY nor LOCAL_LLM_URL is set, so film plan cannot call a model.\n" +
+              "Set ANTHROPIC_API_KEY (or LOCAL_LLM_URL for a local/Colab notebook), or use manual mode:\n" +
+              "  film export && film ingest\n" +
+              "You can also run: film plan --dry-run",
+          );
+          return 1;
+        }
+        assertModelsConfigured(models);
+        client = new AnthropicClient(key);
       }
-      assertModelsConfigured(models);
-      client = new AnthropicClient(key);
     }
 
     const root = args.values.dir ?? join("projects", slugify(film.title));
