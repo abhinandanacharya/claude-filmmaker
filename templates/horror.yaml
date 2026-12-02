@@ -1,0 +1,10 @@
+title: "The Basement Station"
+idea: "An overnight transit technician hears a train arriving on a track that was sealed thirty years ago."
+target_minutes: 2
+genre: horror
+look:
+  aspect: "2.39:1"
+  lens: "28mm wide"
+  grade: "bleach-bypass"
+  grain: "16mm"
+budget: balanced

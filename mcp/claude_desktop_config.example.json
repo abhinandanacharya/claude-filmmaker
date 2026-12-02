@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-film-studio": {
+      "command": "node",
+      "args": ["/ABS/PATH/TO/ai-film-studio/dist/local-tools/mcp-server.js"]
+    }
+  }
+}

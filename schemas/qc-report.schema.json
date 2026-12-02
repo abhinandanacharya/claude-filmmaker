@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/qc-report.schema.json",
+  "title": "qc/report.json",
+  "type": "object",
+  "required": ["film_id", "checked_at", "passed", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "film_id":     { "type": "string" },
+    "checked_at":  { "type": "string", "format": "date-time" },
+    "passed":      { "type": "boolean" },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "passed"],
+        "additionalProperties": false,
+        "properties": {
+          "id":     { "type": "string", "pattern": "^\\d{3}-\\d{3}$" },
+          "passed": { "type": "boolean" },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "description"],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "wrong_character_appearance",
+                    "wrong_location",
+                    "wrong_palette",
+                    "wrong_props",
+                    "continuity_break",
+                    "out_of_style",
+                    "other"
+                  ]
+                },
+                "description": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

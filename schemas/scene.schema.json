@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/scene.schema.json",
+  "title": "scene reply (written to story/scenes/NNN.md)",
+  "type": "object",
+  "required": ["location", "characters", "summary", "script"],
+  "additionalProperties": false,
+  "properties": {
+    "location": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "characters": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "maxItems": 3
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 900, "description": "At most ~80 words; reused in context packs." },
+    "script": { "type": "string", "minLength": 1 }
+  }
+}

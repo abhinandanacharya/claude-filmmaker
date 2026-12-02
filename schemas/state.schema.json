@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/state.schema.json",
+  "title": "state.json",
+  "type": "object",
+  "required": ["film_id", "tasks"],
+  "additionalProperties": false,
+  "properties": {
+    "film_id": { "type": "string", "minLength": 1 },
+    "tasks": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]+-[a-z0-9-]+$" },
+      "additionalProperties": { "$ref": "#/$defs/task" }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": ["stage", "status", "attempts", "input_hash", "output", "error", "updated_at"],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": ["treatment", "bible", "scenes", "shots", "keyframes", "animate", "vfx", "finishing", "audio", "qc_assemble"]
+        },
+        "status": { "enum": ["pending", "running", "done", "failed"] },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "input_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "output": { "type": ["string", "null"] },
+        "error": { "type": ["string", "null"] },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "done" } } },
+          "then": { "properties": { "output": { "type": "string", "minLength": 1 } } }
+        }
+      ]
+    }
+  }
+}

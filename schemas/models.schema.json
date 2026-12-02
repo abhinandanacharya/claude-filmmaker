@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/models.schema.json",
+  "title": "config/models.yaml",
+  "type": "object",
+  "required": ["tiers", "routing", "presets"],
+  "additionalProperties": false,
+  "properties": {
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "tiers": {
+      "type": "object",
+      "required": ["small", "medium", "large"],
+      "additionalProperties": false,
+      "properties": {
+        "small": { "$ref": "#/$defs/tier" },
+        "medium": { "$ref": "#/$defs/tier" },
+        "large": { "$ref": "#/$defs/tier" }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/route" }
+    },
+    "presets": {
+      "type": "object",
+      "required": ["cheap", "balanced", "quality"],
+      "additionalProperties": false,
+      "properties": {
+        "cheap": { "$ref": "#/$defs/preset" },
+        "balanced": { "$ref": "#/$defs/preset" },
+        "quality": { "$ref": "#/$defs/preset" }
+      }
+    }
+  },
+  "$defs": {
+    "tierName": { "enum": ["small", "medium", "large"] },
+    "tier": {
+      "type": "object",
+      "required": ["model"],
+      "additionalProperties": false,
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "price_per_mtok": {
+          "type": "object",
+          "required": ["input", "output"],
+          "additionalProperties": false,
+          "properties": {
+            "input": { "type": ["number", "null"], "minimum": 0 },
+            "output": { "type": ["number", "null"], "minimum": 0 }
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["tier"],
+      "additionalProperties": false,
+      "properties": {
+        "tier": { "$ref": "#/$defs/tierName" },
+        "fallback": { "type": "array", "items": { "$ref": "#/$defs/tierName" } },
+        "prefer_local": { "type": "boolean" },
+        "vision": { "type": "boolean" }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "required": ["shift"],
+      "additionalProperties": false,
+      "properties": { "shift": { "type": "integer", "minimum": -2, "maximum": 2 } }
+    }
+  }
+}

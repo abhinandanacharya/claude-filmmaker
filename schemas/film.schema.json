@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/film.schema.json",
+  "title": "film.yaml",
+  "type": "object",
+  "required": ["title", "idea", "target_minutes", "genre", "look", "budget"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "idea": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "target_minutes": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
+    "genre": { "type": "string", "minLength": 1 },
+    "look": {
+      "type": "object",
+      "required": ["aspect", "lens", "grade", "grain"],
+      "additionalProperties": false,
+      "properties": {
+        "aspect": { "type": "string", "pattern": "^\\d+(\\.\\d+)?:\\d+(\\.\\d+)?$" },
+        "lens": { "type": "string", "minLength": 1 },
+        "grade": { "type": "string", "minLength": 1 },
+        "grain": { "type": "string", "minLength": 1 }
+      }
+    },
+    "budget": { "enum": ["cheap", "balanced", "quality"] },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 3840 },
+        "fps": { "type": "integer", "minimum": 12, "maximum": 60 }
+      }
+    }
+  }
+}

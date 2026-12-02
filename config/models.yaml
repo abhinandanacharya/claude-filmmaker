@@ -1,0 +1,22 @@
+# Single source of truth for model names and prices. Do NOT hard-code model names anywhere else.
+# Verify current model names and per-million-token prices from the official docs before filling in.
+# A null price means "unknown": dry-run then reports tokens only, never a made-up cost.
+currency: USD
+
+tiers:
+  small:  { model: "<set-in-one-place>", price_per_mtok: { input: null, output: null } }
+  medium: { model: "<set-in-one-place>", price_per_mtok: { input: null, output: null } }
+  large:  { model: "<set-in-one-place>", price_per_mtok: { input: null, output: null } }
+
+routing:
+  spellcheck_format:   { tier: small,  prefer_local: true }
+  shot_expansion:      { tier: small,  fallback: [small] }
+  continuity_qc:       { tier: small,  vision: true }
+  scene_writing:       { tier: medium, fallback: [small] }
+  vfx_breakdown:       { tier: medium, fallback: [small] }
+  treatment_and_bible: { tier: large,  fallback: [medium] }
+
+presets:
+  cheap:    { shift: -1 }
+  balanced: { shift: 0 }
+  quality:  { shift: 1 }

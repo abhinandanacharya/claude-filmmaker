@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/budgets.schema.json",
+  "title": "config/budgets.yaml",
+  "type": "object",
+  "required": ["stage_token_caps", "assumptions"],
+  "additionalProperties": false,
+  "properties": {
+    "stage_token_caps": {
+      "type": "object",
+      "propertyNames": {
+        "enum": ["treatment", "bible", "scenes", "shots", "keyframes", "animate", "vfx", "finishing", "audio", "qc_assemble"]
+      },
+      "additionalProperties": { "type": "integer", "minimum": 1 }
+    },
+    "assumptions": {
+      "type": "object",
+      "required": [
+        "avg_clip_seconds", "shots_per_scene", "shots_per_call", "out_tokens_per_shot",
+        "shot_call_in_tokens", "treatment_in_tokens", "treatment_out_tokens",
+        "bible_in_tokens", "bible_out_tokens", "scene_in_tokens", "scene_out_tokens",
+        "vfx_in_tokens", "vfx_out_tokens", "qc_sample_rate",
+        "qc_in_tokens_per_shot", "qc_out_tokens_per_shot"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "avg_clip_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "shots_per_scene": { "type": "number", "exclusiveMinimum": 0 },
+        "shots_per_call": { "type": "number", "exclusiveMinimum": 0 },
+        "out_tokens_per_shot": { "type": "number", "exclusiveMinimum": 0 },
+        "shot_call_in_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "treatment_in_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "treatment_out_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "bible_in_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "bible_out_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "scene_in_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "scene_out_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "vfx_in_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "vfx_out_tokens": { "type": "number", "exclusiveMinimum": 0 },
+        "qc_sample_rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "qc_in_tokens_per_shot": { "type": "number", "exclusiveMinimum": 0 },
+        "qc_out_tokens_per_shot": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

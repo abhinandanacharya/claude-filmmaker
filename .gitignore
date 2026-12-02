@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.env
+# Film working data (large, regenerable)
+projects/
+state.json
+*.tmp

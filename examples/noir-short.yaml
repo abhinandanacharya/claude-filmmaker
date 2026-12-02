@@ -1,0 +1,6 @@
+title: "Rain on Fifth"
+idea: "A retired archivist discovers a missing reel of 1940s newsreel footage that implicates the city's sitting mayor."
+target_minutes: 1
+genre: noir
+look: { aspect: "1.85:1", lens: "50mm prime", grade: "noir", grain: "16mm" }
+budget: cheap

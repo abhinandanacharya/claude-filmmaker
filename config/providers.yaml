@@ -1,0 +1,36 @@
+# Provider registry. Adding a provider = a new adapter in providers/ (registered in providers/index.ts)
+# plus an entry here. Keys come from environment variables only; never put secrets in this file.
+#
+# local-* providers cost nothing and need only ffmpeg. They make a rough animatic (placeholder
+# keyframes + simple camera moves), not AI imagery. Use them to test the whole pipeline for free.
+#
+# runway-* providers call the Runway developer API (https://docs.dev.runwayml.com). Model names,
+# supported ratios, durations and prices change: verify them in the official docs before use.
+# A null price means "unknown": estimates then show units only, never a made-up cost.
+image:
+  enabled: local-card
+  providers:
+    local-card: {}
+    runway-image:
+      model: gen4_image
+      api_key_env: RUNWAYML_API_SECRET
+      ratios: ["1920:1080", "1360:768", "1024:1024"]
+      credits_per_image: null
+      usd_per_credit: 0.01
+
+video:
+  enabled: local-kenburns
+  providers:
+    local-kenburns: {}
+    runway-video:
+      model: gen4.5
+      api_key_env: RUNWAYML_API_SECRET
+      ratios: ["1280:720", "720:1280", "1104:832", "960:960", "832:1104", "1584:672"]
+      min_seconds: 2
+      max_seconds: 10
+      credits_per_second: null
+      usd_per_credit: 0.01
+
+audio:
+  enabled: null
+  providers: {}

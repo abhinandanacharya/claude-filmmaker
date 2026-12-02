@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/providers.schema.json",
+  "title": "config/providers.yaml",
+  "type": "object",
+  "required": ["image", "video", "audio"],
+  "additionalProperties": false,
+  "properties": {
+    "image": { "$ref": "#/$defs/section" },
+    "video": { "$ref": "#/$defs/section" },
+    "audio": { "$ref": "#/$defs/section" }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["enabled", "providers"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": ["string", "null"] },
+        "providers": {
+          "type": "object",
+          "additionalProperties": { "type": "object" }
+        }
+      }
+    }
+  }
+}

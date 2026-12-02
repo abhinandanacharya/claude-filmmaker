@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/bible.schema.json",
+  "title": "story/bible.json",
+  "type": "object",
+  "required": ["characters", "locations", "props", "palette", "look"],
+  "additionalProperties": false,
+  "properties": {
+    "characters": { "type": "array", "items": { "$ref": "#/$defs/character" } },
+    "locations": { "type": "array", "items": { "$ref": "#/$defs/location" } },
+    "props": { "type": "array", "items": { "$ref": "#/$defs/prop" } },
+    "palette": {
+      "type": "object",
+      "required": ["primary", "secondary", "accent"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "type": "array", "items": { "$ref": "#/$defs/hex" }, "minItems": 1 },
+        "secondary": { "type": "array", "items": { "$ref": "#/$defs/hex" } },
+        "accent": { "type": "array", "items": { "$ref": "#/$defs/hex" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "look": {
+      "type": "object",
+      "required": ["lens", "film_stock", "lighting"],
+      "additionalProperties": false,
+      "properties": {
+        "lens": { "type": "string" },
+        "film_stock": { "type": "string" },
+        "lighting": { "type": "string" },
+        "style_guide": { "type": "string", "description": "Short text reused verbatim in every image/video prompt." }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "short", "appearance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "short": { "type": "string", "maxLength": 300, "description": "One-paragraph entry used in context packs." },
+        "appearance": { "type": "string", "minLength": 1 },
+        "wardrobe": { "type": "string" },
+        "voice": { "type": "string" },
+        "reference_images": { "type": "array", "items": { "type": "string" } },
+        "likeness_consent": { "type": "boolean", "description": "Must be true if based on a real person." }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "time_of_day": { "type": "string" },
+        "reference_images": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-film-studio.local/schemas/shot.schema.json",
+  "title": "shots/NNN-MMM.json",
+  "type": "object",
+  "required": ["id", "scene", "duration_sec", "camera", "location", "characters", "action", "summary", "keyframe_prompt", "animate_prompt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^\\d{3}-\\d{3}$", "description": "NNN-MMM: scene number, shot number." },
+    "scene": { "type": "integer", "minimum": 1 },
+    "duration_sec": { "type": "number", "minimum": 1, "maximum": 15 },
+    "camera": {
+      "type": "object",
+      "required": ["size", "lens_mm", "movement"],
+      "additionalProperties": false,
+      "properties": {
+        "size": { "enum": ["extreme-wide", "wide", "medium", "close-up", "extreme-close-up", "insert"] },
+        "lens_mm": { "type": "number", "minimum": 8, "maximum": 400 },
+        "movement": { "enum": ["static", "pan", "tilt", "dolly-in", "dolly-out", "track", "crane", "handheld", "orbit"] },
+        "angle": { "enum": ["eye-level", "low", "high", "dutch", "overhead"] }
+      }
+    },
+    "location": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "characters": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "maxItems": 3 },
+    "action": { "type": "string", "minLength": 1 },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character", "line"],
+        "additionalProperties": false,
+        "properties": { "character": { "type": "string" }, "line": { "type": "string" } }
+      }
+    },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 200, "description": "One line; fed to the next shot's context pack." },
+    "keyframe_prompt": { "type": "string", "minLength": 1 },
+    "animate_prompt": { "type": "string", "minLength": 1 },
+    "chain_from_previous": { "type": "boolean", "default": false },
+    "vfx_notes": { "type": "string" }
+  }
+}

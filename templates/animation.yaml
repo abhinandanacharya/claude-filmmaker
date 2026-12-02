@@ -1,0 +1,10 @@
+title: "Paper Lantern"
+idea: "A small clockwork messenger crosses a floating paper city before dawn to deliver a forgotten letter."
+target_minutes: 2
+genre: animation
+look:
+  aspect: "16:9"
+  lens: "40mm"
+  grade: "warm"
+  grain: "none"
+budget: balanced

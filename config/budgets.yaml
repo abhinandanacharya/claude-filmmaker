@@ -1,0 +1,28 @@
+# Per-stage token caps and the assumptions behind `film estimate` / --dry-run.
+# The assumptions are planning guesses, NOT measurements. Replace them with real averages
+# once Phase 3 has produced real calls. A stage aborts with a clear message if it exceeds its cap.
+stage_token_caps:
+  treatment: 20000
+  bible: 30000
+  scenes: 200000
+  shots: 400000
+  vfx: 100000
+  qc_assemble: 400000
+
+assumptions:
+  avg_clip_seconds: 6
+  shots_per_scene: 10
+  shots_per_call: 15          # batch size within a scene (brief: 10-20)
+  out_tokens_per_shot: 220
+  shot_call_in_tokens: 1500   # context pack + instructions per shot-batch call
+  treatment_in_tokens: 800
+  treatment_out_tokens: 2500
+  bible_in_tokens: 3500
+  bible_out_tokens: 3000
+  scene_in_tokens: 1200
+  scene_out_tokens: 700
+  vfx_in_tokens: 1000
+  vfx_out_tokens: 400
+  qc_sample_rate: 0.25        # fraction of shots spot-checked by vision QC
+  qc_in_tokens_per_shot: 1800
+  qc_out_tokens_per_shot: 120
